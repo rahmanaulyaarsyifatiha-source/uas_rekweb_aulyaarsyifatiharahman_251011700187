@@ -16,6 +16,7 @@ env:
   QUEUE_CONNECTION: "database"
   LOG_CHANNEL: "stderr"
   FORCE_HTTPS: "true"
+  MYSQL_ATTR_SSL_CA: "/app/storage/certs/cacert.pem"
 
 capabilities:
   instaboot:

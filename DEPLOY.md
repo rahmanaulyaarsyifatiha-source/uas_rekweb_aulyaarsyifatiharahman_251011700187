@@ -74,7 +74,7 @@ C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64\php.exe artisan migrate --seed --fo
    - `APP_URL` → URL Wasmer aplikasi kamu (misal `https://kebun-aulya-251011700187.wasmer.app`)
    - `DB_CONNECTION` = `mysql`
    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (dari Langkah 2)
-   - `MYSQL_ATTR_SSL_VERIFY_SERVER_CERT` = `false` (jika DB online memakai SSL)
+   - `MYSQL_ATTR_SSL_CA` = `/app/storage/certs/cacert.pem` (file sertifikat CA sudah disertakan di dalam repo; khusus TiDB Cloud, `config/database.php` juga otomatis memakai file ini jika tidak diisi)
 5. Trigger deploy dan buka URL hasilnya.
 
 ### Cara lewat Wasmer CLI (kalau pakai CLI):

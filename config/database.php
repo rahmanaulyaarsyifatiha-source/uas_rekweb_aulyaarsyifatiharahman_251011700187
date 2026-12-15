@@ -1,7 +1,40 @@
 <?php
 
 use Illuminate\Support\Str;
-use Pdo\Mysql;
+
+$mysqlSslOptions = [];
+
+if (extension_loaded('pdo_mysql')) {
+    $sslCaAttr = PHP_VERSION_ID >= 80500
+        ? \Pdo\Mysql::ATTR_SSL_CA
+        : \PDO::MYSQL_ATTR_SSL_CA;
+
+    $sslVerifyAttr = PHP_VERSION_ID >= 80500
+        ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+        : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+
+    $sslCa = env('MYSQL_ATTR_SSL_CA');
+    if (
+        (! is_string($sslCa) || $sslCa === '' || ! is_file($sslCa))
+        && str_contains((string) env('DB_HOST', ''), 'tidbcloud.com')
+    ) {
+        $bundledCa = storage_path('certs/cacert.pem');
+        if (is_file($bundledCa)) {
+            $sslCa = $bundledCa;
+        }
+    }
+
+    if (is_string($sslCa) && $sslCa !== '') {
+        $mysqlSslOptions[$sslCaAttr] = $sslCa;
+    }
+
+    $sslVerify = env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT');
+    if ($sslVerify !== null && $sslVerify !== '') {
+        $mysqlSslOptions[$sslVerifyAttr] = filter_var($sslVerify, FILTER_VALIDATE_BOOLEAN);
+    } elseif (isset($mysqlSslOptions[$sslCaAttr])) {
+        $mysqlSslOptions[$sslVerifyAttr] = true;
+    }
+}
 
 return [
 
@@ -59,12 +92,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT') !== null
-                    ? filter_var(env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT'), FILTER_VALIDATE_BOOLEAN)
-                    : null,
-            ], static fn ($value) => $value !== null && $value !== '') : [],
+            'options' => $mysqlSslOptions,
         ],
 
         'mariadb' => [
@@ -72,7 +100,7 @@ return [
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'laravel'),
+            'database' => env('DB_DATABASE', env('DB_NAME', 'laravel')),
             'username' => env('DB_USERNAME', 'root'),
             'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
@@ -82,9 +110,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => $mysqlSslOptions,
         ],
 
         'pgsql' => [
