@@ -46,15 +46,15 @@ Kalau hosting yang dipakai tidak punya terminal SSH (seperti Wasmer Edge), jalan
 cd C:\laragon\www\crud_uas_251011700187
 $env:DB_CONNECTION="mysql"
 $env:DB_HOST="HOST_DB_ONLINE"
-$env:DB_PORT="PORT_DB_ONLINE"
-$env:DB_DATABASE="NAMA_DB_ONLINE"
+$env:DB_PORT="4000"
+$env:DB_DATABASE="db_uas_251011700187"
 $env:DB_USERNAME="USER_DB_ONLINE"
 $env:DB_PASSWORD="PASSWORD_DB_ONLINE"
-$env:MYSQL_ATTR_SSL_VERIFY_SERVER_CERT="false"
+$env:MYSQL_ATTR_SSL_CA="C:\laragon\etc\ssl\cacert.pem"
 
 C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64\php.exe artisan migrate --seed --force
 ```
-*(Setelah selesai, cek bahwa akun `aulya` dan 8 data tanaman sudah masuk ke database online.)*
+*(Khusus TiDB Cloud, wajib pakai `MYSQL_ATTR_SSL_CA` karena TiDB mewajibkan koneksi TLS/SSL. Di container Linux/Docker nanti, isinya `/etc/ssl/certs/ca-certificates.crt`. Setelah selesai, cek bahwa akun `aulya` dan 8 data tanaman sudah masuk ke database online.)*
 
 ---
 
