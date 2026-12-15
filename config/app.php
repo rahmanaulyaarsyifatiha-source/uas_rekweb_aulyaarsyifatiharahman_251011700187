@@ -54,6 +54,11 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'force_https' => filter_var(
+        env('FORCE_HTTPS', env('APP_ENV', 'production') === 'production'),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

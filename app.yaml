@@ -1,0 +1,24 @@
+kind: wasmer.io/App.v0
+owner: GANTI_USERNAME_WASMER
+name: kebun-aulya-251011700187
+package: .
+
+debug: false
+
+env:
+  APP_NAME: "Kebun Aulya"
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+  APP_LOCALE: "en"
+  APP_FALLBACK_LOCALE: "en"
+  SESSION_DRIVER: "database"
+  CACHE_STORE: "database"
+  QUEUE_CONNECTION: "database"
+  LOG_CHANNEL: "stderr"
+  FORCE_HTTPS: "true"
+
+capabilities:
+  instaboot:
+    requests:
+      - path: /
+      - path: /login
