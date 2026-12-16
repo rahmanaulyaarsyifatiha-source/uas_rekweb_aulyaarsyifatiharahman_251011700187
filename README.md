@@ -57,3 +57,5 @@ Project Ujian Akhir Semester (UAS) Mata Kuliah **Rekayasa Web** — Universitas 
 - **Dashboard & CRUD Tanaman (`/admin`, `/admin/tanaman`):** Tambah, lihat (dengan DataTables berbahasa Indonesia), ubah, dan hapus data tanaman beserta unggah & hapus file gambar (`public/uploads/tanaman`).
 - **Validasi Server:** Validasi input lengkap dengan pesan error berbahasa Indonesia di setiap field.
 - **Export Laporan PDF (`/admin/tanaman/export-pdf`):** Cetak laporan tabel seluruh data tanaman lengkap dengan gambar thumbnail dalam format PDF lanskap.
+"# uas_rekweb_aulyaarsyifatiharahman_251011700187"  git init git add README.md git commit -m "first commit" git branch -M main git remote add origin https://github.com/rahmanaulyaarsyifatiha-source/uas_rekweb_aulyaarsyifatiharahman_251011700187.git git push -u origin main
+"# uas_rekweb_aulyaarsyifatiharahman_251011700187" 
